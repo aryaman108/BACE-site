@@ -1,0 +1,153 @@
+<!-- HTML Document Structure -->
+<!DOCTYPE html>
+<html lang="en">
+<!-- Head Section with Meta Tags, Title, External Links, and Preloaded Images -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISKCON Spiritual Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Preload key images for better performance -->
+    <link rel="preload" as="image" href="images/image1.png">
+    <link rel="preload" as="image" href="images/images2.jpg">
+    <link rel="preload" as="image" href="images/image3.png">
+</head>
+<body>
+    <!-- Navigation Bar Section -->
+    <nav class="nav-bar">
+        <div class="logo">
+            <h1>ISKCON</h1>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="yatras.html">Yatras</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="donate.html" class="donate-link">Donate 💰</a></li>
+        </ul>
+    </nav>
+
+    <!-- Events Slider Section -->
+    <section class="events-slider">
+        <h2>Upcoming Events & Yatras</h2>
+        <div class="slider-container">
+            <div class="slider">
+                <div class="slide">
+                    <img src="images/image1.png" alt="Event 1">
+                    <div class="slide-content">
+                        <h3>Yatra 1</h3>
+                        <p>Date: 2025-01-01</p>
+                        <p>Description: Spiritual journey to holy places.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="images/images2.jpg" alt="Event 2">
+                    <div class="slide-content">
+                        <h3>Festival 1</h3>
+                        <p>Date: 2025-02-01</p>
+                        <p>Description: Celebration of divine events.</p>
+                    </div>
+                </div>
+                <div class="slide">
+                    <img src="images/image3.png" alt="Event 3">
+                    <div class="slide-content">
+                        <h3>Yatra 2</h3>
+                        <p>Date: 2025-03-01</p>
+                        <p>Description: Pilgrimage for spiritual upliftment.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="prev" onclick="prevSlide()">&#10094;</button>
+            <button class="next" onclick="nextSlide()">&#10095;</button>
+            <div class="slider-dots">
+                <span class="slider-dot active" onclick="goToSlide(0)"></span>
+                <span class="slider-dot" onclick="goToSlide(1)"></span>
+                <span class="slider-dot" onclick="goToSlide(2)"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar Section -->
+    <section class="calendar">
+        <h2>Today's Date & Significance</h2>
+        <div id="today-date"></div>
+        <div id="significance">
+            <p>Special: <span id="special-note">No special note today.</span></p>
+        </div>
+        <button> <a href="calendar.html">View Full Calendar</a> </button>
+        <button> <a href="add-special.html">Add/Edit Special Note</a> </button>
+    </section>
+
+    <!-- Blogs Section -->
+    <section class="blogs">
+        <h2>Latest Blogs</h2>
+        <div class="featured-blog">
+            <h3>Featured: The Essence of Bhakti Yoga</h3>
+            <p>Explore the path of devotion and its significance in spiritual life. Bhakti Yoga is the yoga of love and surrender to the divine.</p>
+            <a href="#">Read More</a>
+        </div>
+        <div id="blog-loading" style="text-align: center; padding: 20px;">Loading blogs...</div>
+        <div id="blog-list" style="display: none;">
+            <div class="blog-post">
+                <h3>Understanding Karma Yoga</h3>
+                <p>Karma Yoga teaches us to perform our duties without attachment to the results, leading to spiritual liberation.</p>
+                <a href="#">Read More</a>
+            </div>
+            <div class="blog-post">
+                <h3>The Power of Mantras</h3>
+                <p>Mantras are sacred sounds that help in meditation and connecting with higher consciousness.</p>
+                <a href="#">Read More</a>
+            </div>
+            <div class="blog-post">
+                <h3>Festivals in ISKCON</h3>
+                <p>Learn about the various festivals celebrated in ISKCON and their spiritual meanings.</p>
+                <a href="#">Read More</a>
+            </div>
+        </div>
+        <a href="add-blog.html">Add New Blog</a>
+    </section>
+    
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ISKCON</h3>
+                <p>International Society for Krishna Consciousness</p>
+                <p>Spreading the teachings of Bhagavad-gita worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="yatras.html">Yatras</a></p>
+                <p><a href="blogs.html">Blogs</a></p>
+                <p><a href="calendar.html">Calendar</a></p>
+                <p><a href="donate.html">Donate</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <p>Email: info@iskcon.org</p>
+                <p>Phone: +1-123-456-7890</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 ISKCON. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+    <!-- JavaScript Includes -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!-- HTML Document Structure -->
+<!DOCTYPE html>
+<html lang="en">
+<!-- Head Section with Meta Tags, Title, and External Links -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate - ISKCON</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar Section -->
+    <nav class="nav-bar">
+        <div class="logo">
+            <h1>ISKCON</h1>
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="yatras.html">Yatras</a></li>
+            <li><a href="blogs.html">Blogs</a></li>
+            <li><a href="calendar.html">Calendar</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="donate.html" class="donate-link">Donate 💰</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content Section -->
+    <section class="donate-section">
+        <h2>Support ISKCON</h2>
+        <p>Your generous donations help us spread the teachings of Krishna consciousness worldwide.</p>
+        <div class="donation-options">
+            <div class="donation-card">
+                <h3>One-time Donation</h3>
+                <p>Make a single contribution to support our mission.</p>
+                <button class="donate-btn" onclick="donate('one-time')">Donate Now</button>
+            </div>
+            <div class="donation-card">
+                <h3>Monthly Giving</h3>
+                <p>Become a monthly donor and make a lasting impact.</p>
+                <button class="donate-btn" onclick="donate('monthly')">Monthly Donation</button>
+            </div>
+            <div class="donation-card">
+                <h3>Special Projects</h3>
+                <p>Support specific initiatives like temple construction or food distribution.</p>
+                <button class="donate-btn" onclick="donate('project')">Support Project</button>
+            </div>
+        </div>
+        <div class="impact">
+            <h3>Your Impact</h3>
+            <p>With your support, we can:</p>
+            <ul>
+                <li>Feed hungry families through our food distribution programs</li>
+                <li>Build and maintain temples for spiritual gatherings</li>
+                <li>Educate children in Vedic wisdom</li>
+                <li>Publish spiritual literature worldwide</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>ISKCON</h3>
+                <p>International Society for Krishna Consciousness</p>
+                <p>Spreading the teachings of Bhagavad-gita worldwide.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <p><a href="about.html">About Us</a></p>
+                <p><a href="yatras.html">Yatras</a></p>
+                <p><a href="blogs.html">Blogs</a></p>
+                <p><a href="calendar.html">Calendar</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Connect</h3>
+                <p>Email: info@iskcon.org</p>
+                <p>Phone: +1-123-456-7890</p>
+                <div class="social-links">
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                    <a href="#">📷</a>
+                    <a href="#">▶️</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 ISKCON. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+    <!-- JavaScript Includes -->
+    <script src="script.js"></script>
+    <script>
+        // Handle donation button clicks
+        function donate(type) {
+            alert(`Thank you for choosing to ${type} donation! This will redirect to our secure payment gateway.`);
+            // In real implementation, redirect to payment processor
+        }
+    </script>
+</body>
+</html>
