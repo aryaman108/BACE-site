@@ -7,7 +7,612 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ISKCON Spiritual Website</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <style>
+/* ISKCON Spiritual Website - Krishna Conscious Design */
+:root {
+  --saffron: #FF9933;
+  --saffron-light: #FFB366;
+  --saffron-dark: #E67E00;
+  --white: #FFFFFF;
+  --soft-blue: #E6F3FF;
+  --divine-blue: #4A90E2;
+  --gold: #FFD700;
+  --earth-brown: #8B4513;
+  --lotus-pink: #FFC0CB;
+  --peace-green: #90EE90;
+  --text-dark: #2C3E50;
+  --text-light: #7F8C8D;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Hind', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--soft-blue) 0%, var(--white) 100%);
+  min-height: 100vh;
+}
+
+/* Simple Navigation Bar */
+.nav-bar {
+  background: var(--saffron);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo h1 {
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--white);
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+#nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+#nav-menu li a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+#nav-menu li a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.donate-link {
+  background: var(--gold) !important;
+  color: var(--text-dark) !important;
+  font-weight: 700;
+}
+
+/* Rest of the styles... */
+.events-slider {
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--white) 0%, var(--soft-blue) 100%);
+  text-align: center;
+}
+
+.events-slider h2 {
+  font-size: 32px;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  position: relative;
+  font-weight: 700;
+}
+
+.events-slider h2::after {
+  content: 'ॐ';
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  color: var(--saffron);
+  font-size: 2rem;
+  margin-left: 1rem;
+  animation: om-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes om-glow {
+  from { text-shadow: 0 0 5px var(--saffron); }
+  to { text-shadow: 0 0 20px var(--gold), 0 0 30px var(--saffron); }
+}
+
+.slider-container {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px var(--shadow);
+}
+
+.slider {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.slide img {
+  width: 300px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+.slide-content {
+  flex: 1;
+  text-align: left;
+}
+
+.slide-content h3 {
+  color: var(--divine-blue);
+  font-size: 18px;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.slide-content p {
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  line-height: 1.8;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 153, 51, 0.8);
+  color: var(--white);
+  border: none;
+  padding: 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px var(--shadow);
+}
+
+.prev:hover, .next:hover {
+  background: var(--saffron);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.slider-dots {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.slider-dot {
+  height: 15px;
+  width: 15px;
+  margin: 0 5px;
+  background-color: var(--text-light);
+  border-radius: 50%;
+  display: inline-block;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slider-dot.active {
+  background-color: var(--saffron);
+  transform: scale(1.2);
+}
+
+/* Calendar Section */
+.calendar {
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--peace-green) 0%, var(--soft-blue) 100%);
+  text-align: center;
+}
+
+.calendar h2 {
+  font-size: 24px;
+  color: var(--earth-brown);
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+#today-date {
+  font-size: 18px;
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px var(--shadow);
+}
+
+#significance {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+}
+
+#special-note {
+  color: var(--divine-blue);
+  font-weight: 600;
+}
+
+.calendar button {
+  background: var(--saffron);
+  color: var(--white);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  margin: 0.5rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.calendar button:hover {
+  background: var(--saffron-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow-hover);
+}
+
+/* Blogs Section */
+.blogs {
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--white) 0%, var(--lotus-pink) 100%);
+}
+
+.blogs h2 {
+  font-size: 24px;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.featured-blog {
+  background: var(--white);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px var(--shadow);
+  border-left: 5px solid var(--saffron);
+}
+
+.featured-blog h3 {
+  color: var(--divine-blue);
+  font-size: 18px;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.featured-blog p {
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.featured-blog a {
+  color: var(--saffron);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.featured-blog a:hover {
+  color: var(--saffron-dark);
+  text-decoration: underline;
+}
+
+#blog-loading {
+  text-align: center;
+  padding: 2rem;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid var(--saffron);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.blog-post {
+  background: var(--white);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.blog-post:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px var(--shadow-hover);
+}
+
+.blog-post h3 {
+  color: var(--divine-blue);
+  font-size: 16px;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.blog-post p {
+  color: var(--text-light);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.blog-post a {
+  color: var(--saffron);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.blog-post a:hover {
+  color: var(--saffron-dark);
+}
+
+.blogs > a {
+  display: inline-block;
+  background: var(--divine-blue);
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.blogs > a:hover {
+  background: var(--saffron);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, var(--earth-brown) 0%, var(--text-dark) 100%);
+  color: var(--white);
+  padding: 3rem 2rem 1rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.footer-section p {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.footer-section a {
+  color: var(--soft-blue);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.social-links a {
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.2);
+  color: var(--saffron) !important;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  #nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 75px;
+    flex-direction: column;
+    background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 100%);
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 10px 27px var(--shadow);
+    padding: 2rem 0;
+    gap: 1rem;
+    border-top: 2px solid var(--gold);
+  }
+
+  #nav-menu.active {
+    left: 0;
+  }
+
+  .nav-bar {
+    padding: 1rem;
+  }
+
+  .logo h1 {
+    font-size: 20px;
+  }
+
+  .logo h1::after {
+    right: -25px;
+    font-size: 16px;
+  }
+
+  .events-slider, .calendar, .blogs {
+    padding: 2rem 1rem;
+  }
+
+  .events-slider h2, .calendar h2, .blogs h2 {
+    font-size: 20px;
+  }
+
+  .slide {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .slide img {
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+  }
+
+  .slide-content {
+    text-align: center;
+  }
+
+  .prev, .next {
+    font-size: 1rem;
+    padding: 0.8rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-bar {
+    padding: 0.8rem;
+  }
+
+  .logo h1 {
+    font-size: 18px;
+  }
+
+  .logo h1::after {
+    display: none;
+  }
+
+  .events-slider, .calendar, .blogs {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .slide {
+    padding: 0.8rem;
+  }
+
+  .slide img {
+    height: 150px;
+  }
+
+  .featured-blog {
+    padding: 1rem;
+  }
+
+  .footer {
+    padding: 2rem 1rem 1rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+a:focus, button:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-hover: rgba(0, 0, 0, 0.5);
+  }
+}
+    </style>
     <!-- Preload key images for better performance -->
     <link rel="preload" as="image" href="images/image1.png">
     <link rel="preload" as="image" href="images/images2.jpg">
@@ -94,7 +699,10 @@
             <p>Explore the path of devotion and its significance in spiritual life. Bhakti Yoga is the yoga of love and surrender to the divine.</p>
             <a href="#">Read More</a>
         </div>
-        <div id="blog-loading" style="text-align: center; padding: 20px;">Loading blogs...</div>
+        <div id="blog-loading" style="text-align: center; padding: 20px;">
+            <div class="spinner"></div>
+            Loading blogs...
+        </div>
         <div id="blog-list" style="display: none;">
             <div class="blog-post">
                 <h3>Understanding Karma Yoga</h3>

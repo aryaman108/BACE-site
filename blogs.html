@@ -7,7 +7,512 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blogs - ISKCON</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <style>
+/* ISKCON Spiritual Website - Krishna Conscious Design */
+:root {
+  --saffron: #FF9933;
+  --saffron-light: #FFB366;
+  --saffron-dark: #E67E00;
+  --white: #FFFFFF;
+  --soft-blue: #E6F3FF;
+  --divine-blue: #4A90E2;
+  --gold: #FFD700;
+  --earth-brown: #8B4513;
+  --lotus-pink: #FFC0CB;
+  --peace-green: #90EE90;
+  --text-dark: #2C3E50;
+  --text-light: #7F8C8D;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Hind', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--soft-blue) 0%, var(--white) 100%);
+  min-height: 100vh;
+}
+
+/* Simple Navigation Bar */
+.nav-bar {
+  background: var(--saffron);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo h1 {
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--white);
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+#nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+#nav-menu li a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+#nav-menu li a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.donate-link {
+  background: var(--gold) !important;
+  color: var(--text-dark) !important;
+  font-weight: 700;
+}
+
+/* Blogs Page Specific Styles */
+.blogs-page {
+  padding: 3rem 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.blogs-page h2 {
+  font-size: 32px;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.blogs-intro {
+  font-size: 18px;
+  color: var(--text-light);
+  text-align: center;
+  margin-bottom: 3rem;
+  line-height: 1.8;
+  font-style: italic;
+}
+
+#all-blogs {
+  margin-bottom: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.blog-post {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px var(--shadow);
+  border-left: 5px solid var(--saffron);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.blog-post:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px var(--shadow-hover);
+  border-left-color: var(--gold);
+}
+
+.blog-post h3 {
+  color: var(--divine-blue);
+  font-size: 20px;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.blog-post p {
+  color: var(--text-light);
+  line-height: 1.8;
+  font-size: 15px;
+  margin-bottom: 1.5rem;
+}
+
+.blog-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.blog-date {
+  background: var(--soft-blue);
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-weight: 600;
+}
+
+.blog-category {
+  background: var(--lotus-pink);
+  padding: 0.3rem 0.8rem;
+  border-radius: 15px;
+  font-weight: 600;
+}
+
+.read-more-btn {
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--saffron-dark) 100%);
+  color: var(--white);
+  text-decoration: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 14px;
+  display: inline-block;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.read-more-btn:hover {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--saffron) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px var(--shadow-hover);
+}
+
+/* Blog Preview Modal */
+.blog-modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  overflow-y: auto;
+}
+
+.blog-modal-content {
+  background-color: var(--white);
+  margin: 5% auto;
+  padding: 3rem;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 800px;
+  position: relative;
+  box-shadow: 0 10px 30px var(--shadow-hover);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.close-modal {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  color: var(--text-light);
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 153, 51, 0.1);
+}
+
+.close-modal:hover {
+  color: var(--saffron);
+  background: rgba(255, 153, 51, 0.2);
+  transform: rotate(90deg);
+}
+
+.blog-full-content {
+  margin-top: 2rem;
+}
+
+.blog-full-content h2 {
+  color: var(--divine-blue);
+  font-size: 28px;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.blog-full-meta {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  font-size: 14px;
+}
+
+.blog-full-date, .blog-full-category {
+  background: var(--soft-blue);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.blog-full-content p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+
+.blog-full-content img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 2rem 0;
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, var(--earth-brown) 0%, var(--text-dark) 100%);
+  color: var(--white);
+  padding: 3rem 2rem 1rem;
+  margin-top: 3rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.footer-section p {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.footer-section a {
+  color: var(--soft-blue);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.social-links a {
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.2);
+  color: var(--saffron) !important;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  #nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 70px;
+    flex-direction: column;
+    background-color: var(--saffron);
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 10px 27px var(--shadow);
+    padding: 2rem 0;
+    gap: 1rem;
+  }
+
+  #nav-menu.active {
+    left: 0;
+  }
+
+  .nav-bar {
+    padding: 1rem;
+  }
+
+  .logo h1 {
+    font-size: 20px;
+  }
+
+  .blogs-page {
+    padding: 2rem 1rem;
+  }
+
+  .blogs-page h2 {
+    font-size: 24px;
+  }
+
+  #all-blogs {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .blog-post {
+    padding: 1.5rem;
+  }
+
+  .blog-modal-content {
+    margin: 10% auto;
+    padding: 2rem;
+    width: 95%;
+  }
+
+  .blog-full-content h2 {
+    font-size: 24px;
+  }
+
+  .blog-full-meta {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-bar {
+    padding: 0.8rem;
+  }
+
+  .logo h1 {
+    font-size: 18px;
+  }
+
+  .blogs-page {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .blogs-page h2 {
+    font-size: 20px;
+  }
+
+  .blog-post {
+    padding: 1rem;
+  }
+
+  .blog-modal-content {
+    padding: 1.5rem;
+  }
+
+  .blog-full-content h2 {
+    font-size: 20px;
+  }
+
+  .footer {
+    padding: 2rem 1rem 1rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+a:focus, button:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-hover: rgba(0, 0, 0, 0.5);
+  }
+}
+    </style>
 </head>
 <body>
     <!-- Navigation Bar Section -->
@@ -33,9 +538,9 @@
 
     <!-- Main Content Section -->
     <section class="blogs-page">
-        <h2>All Blogs</h2>
+        <h2>🕉️ Latest Spiritual Blogs</h2>
+        <p class="blogs-intro">Dive deep into the teachings of Krishna consciousness and Vaishnav philosophy</p>
         <div id="all-blogs"></div>
-        <a href="add-blog.html">Add New Blog</a>
     </section>
 
     <!-- Footer Section -->
@@ -70,29 +575,227 @@
             <p>© 2025 ISKCON. All rights reserved. | Privacy Policy | Terms of Service</p>
         </div>
     </footer>
+
+    <!-- Blog Modal -->
+    <div id="blogModal" class="blog-modal">
+        <div class="blog-modal-content">
+            <span class="close-modal" onclick="closeBlogModal()">&times;</span>
+            <div class="blog-full-content">
+                <h2 id="modalTitle"></h2>
+                <div class="blog-full-meta">
+                    <span class="blog-full-date" id="modalDate"></span>
+                    <span class="blog-full-category" id="modalCategory"></span>
+                </div>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- JavaScript Includes -->
     <script src="script.js"></script>
     <script>
-        // Load and display all blogs from localStorage
-        function loadAllBlogs() {
-            const blogs = JSON.parse(localStorage.getItem('blogs')) || [];
-            const container = document.getElementById('all-blogs');
-            container.innerHTML = '';
-            if (blogs.length === 0) {
-                container.innerHTML = '<p>No blogs yet. <a href="add-blog.html">Add one</a></p>';
-            } else {
-                blogs.forEach(blog => {
-                    const div = document.createElement('div');
-                    div.className = 'blog-post';
-                    div.innerHTML = `
-                        <h3>${blog.title}</h3>
-                        <p>${blog.content}</p>
-                    `;
-                    container.appendChild(div);
-                });
-            }
-        }
-        document.addEventListener('DOMContentLoaded', loadAllBlogs);
-    </script>
+       // Sample blogs data with unique IDs (normally this would come from a database)
+       const sampleBlogs = [
+           {
+               id: 'essence-bhakti-yoga',
+               title: 'The Essence of Bhakti Yoga',
+               content: `Bhakti Yoga, the path of devotion, is the most direct and effective means to achieve spiritual realization in this age. Lord Krishna declares in the Bhagavad-gita that bhakti is the highest form of yoga.
+
+The word "bhakti" comes from the Sanskrit root "bhaj," which means "to serve" or "to love." Bhakti Yoga is the process of connecting with the Supreme through loving devotional service. This path is characterized by nine primary practices:
+
+1. **Sravana** - Hearing about the Lord
+2. **Kirtana** - Chanting His glories
+3. **Smarana** - Remembering Him
+4. **Pada-sevana** - Serving His lotus feet
+5. **Archana** - Worshiping with rituals
+6. **Vandana** - Offering prayers and obeisances
+7. **Dasya** - Serving as a servant
+8. **Sakhya** - Developing friendship
+9. **Atma-nivedana** - Complete surrender
+
+In the modern age, the most recommended practice is the chanting of the Hare Krishna maha-mantra: Hare Krishna, Hare Krishna, Krishna Krishna, Hare Hare / Hare Rama, Hare Rama, Rama Rama, Hare Hare.
+
+This chanting cleanses the heart and awakens our dormant love for Krishna. Regular practice of bhakti yoga leads to pure love of God, the ultimate goal of human life.`,
+               date: '2025-01-15',
+               category: 'Philosophy',
+               image: 'images/blog-bhakti.jpg'
+           },
+           {
+               id: 'understanding-karma',
+               title: 'Understanding Karma Yoga',
+               content: `Karma Yoga, the path of selfless action, is beautifully explained by Lord Krishna in the Bhagavad-gita. This philosophy teaches us to perform our prescribed duties without attachment to the results.
+
+The fundamental principle of Karma Yoga is: "You have the right to work, but never to the fruit of work." This means we should focus on the quality of our actions rather than being motivated by personal gain.
+
+**Key Principles of Karma Yoga:**
+
+1. **Perform duties as an offering to God** - Transform every action into worship
+2. **Work without attachment** - Results are determined by divine will
+3. **Develop equanimity** - Same attitude toward success and failure
+4. **Serve others** - Recognize all beings as parts of the Supreme
+
+**Benefits of Karma Yoga:**
+- Purification of the heart
+- Freedom from karmic reactions
+- Development of divine qualities
+- Attainment of spiritual perfection
+
+In ISKCON, devotees practice Karma Yoga by engaging in various services like cooking prasadam, cleaning the temple, organizing festivals, and distributing spiritual literature. All these activities are performed as loving service to Krishna and His devotees.
+
+Through consistent practice of Karma Yoga, one gradually becomes free from material conditioning and develops pure love for the Supreme Lord.`,
+               date: '2025-01-10',
+               category: 'Philosophy',
+               image: 'images/blog-karma.jpg'
+           },
+           {
+               id: 'power-of-mantras',
+               title: 'The Power of Sacred Mantras',
+               content: `Sacred sound vibrations have been used for spiritual elevation since time immemorial. In the Vedic tradition, mantras are considered powerful tools for connecting with the divine.
+
+**What is a Mantra?**
+A mantra is a sacred sound, word, or phrase that has spiritual potency. When chanted with proper pronunciation, devotion, and understanding, mantras can transform our consciousness.
+
+**The Hare Krishna Maha-Mantra:**
+The most recommended mantra for this age is:
+**Hare Krishna, Hare Krishna, Krishna Krishna, Hare Hare,
+Hare Rama, Hare Rama, Rama Rama, Hare Hare**
+
+This mantra consists of three divine names:
+- **Krishna** - The all-attractive Supreme Personality of Godhead
+- **Rama** - The reservoir of pleasure who gives happiness to all
+- **Hare** - The divine energy of the Lord
+
+**Benefits of Chanting:**
+1. **Cleanses the heart** of material contamination
+2. **Awakens love for God** in the heart
+3. **Provides protection** from negative influences
+4. **Leads to spiritual realization**
+
+**How to Chant:**
+- Find a quiet, clean place
+- Sit comfortably with a straight posture
+- Chant clearly and attentively
+- Focus on the sound and meaning
+- Start with 16 rounds (108 mantras each) daily
+
+Regular chanting of the Hare Krishna mantra is the most effective method for self-realization in the present age of Kali.`,
+               date: '2025-01-05',
+               category: 'Practice',
+               image: 'images/blog-mantra.jpg'
+           },
+           {
+               id: 'iskcon-festivals',
+               title: 'Sacred Festivals in ISKCON',
+               content: `ISKCON celebrates numerous festivals throughout the year, each commemorating significant events in Krishna's pastimes or the lives of great spiritual personalities.
+
+**Major Festivals Celebrated:**
+
+**Krishna Janmashtami** - The most sacred day celebrating Lord Krishna's appearance in this world. Devotees fast until midnight and celebrate with kirtan, prasadam, and dramatic performances.
+
+**Gaura Purnima** - Appearance day of Lord Chaitanya Mahaprabhu, who popularized the chanting of Hare Krishna in this age.
+
+**Radhashtami** - Appearance day of Srimati Radharani, the eternal consort of Lord Krishna and personification of devotional service.
+
+**Rama Navami** - Appearance day of Lord Rama, the perfect king and ideal human being.
+
+**Nityananda Trayodashi** - Appearance day of Lord Nityananda, Lord Chaitanya's principal associate.
+
+**Festival of Chariots (Rath Yatra)** - Commemorates Lord Krishna's journey from Vrindavan to Mathura. The festival features beautiful chariots carrying the Deities.
+
+**Diwali** - Festival of lights celebrating Lord Rama's return from exile and the victory of light over darkness.
+
+**Kartik Month** - The most sacred month for deepening devotional service, with special ceremonies and extended kirtan.
+
+**Significance of Festivals:**
+These festivals provide opportunities for devotees to:
+- Deepen their relationship with Krishna
+- Associate with like-minded devotees
+- Engage in various forms of devotional service
+- Hear transcendental topics
+- Partake of sanctified prasadam
+
+Each festival carries its own spiritual potency and offers unique benefits for spiritual advancement.`,
+               date: '2024-12-28',
+               category: 'Culture',
+               image: 'images/blog-festivals.jpg'
+           }
+       ];
+
+       // Load and display all blogs
+       function loadAllBlogs() {
+           const container = document.getElementById('all-blogs');
+           container.innerHTML = '';
+
+           sampleBlogs.forEach(blog => {
+               const blogElement = document.createElement('div');
+               blogElement.className = 'blog-post';
+               blogElement.setAttribute('data-blog-id', blog.id);
+               blogElement.onclick = () => openBlogModal(blog.id);
+
+               blogElement.innerHTML = `
+                   <div class="blog-meta">
+                       <span class="blog-date">${formatDate(blog.date)}</span>
+                       <span class="blog-category">${blog.category}</span>
+                   </div>
+                   <h3>${blog.title}</h3>
+                   <p>${blog.content.substring(0, 150)}...</p>
+                   <a href="#" class="read-more-btn" onclick="event.stopPropagation(); openBlogModal('${blog.id}')">Read More →</a>
+               `;
+
+               container.appendChild(blogElement);
+           });
+       }
+
+       // Open blog modal
+       function openBlogModal(blogId) {
+           const blog = sampleBlogs.find(b => b.id === blogId);
+           if (!blog) return;
+
+           document.getElementById('modalTitle').textContent = blog.title;
+           document.getElementById('modalDate').textContent = formatDate(blog.date);
+           document.getElementById('modalCategory').textContent = blog.category;
+           document.getElementById('modalContent').innerHTML = `
+               ${blog.image ? `<img src="${blog.image}" alt="${blog.title}">` : ''}
+               ${blog.content.split('\n\n').map(paragraph => `<p>${paragraph}</p>`).join('')}
+           `;
+
+           document.getElementById('blogModal').style.display = 'block';
+           document.body.style.overflow = 'hidden'; // Prevent background scrolling
+       }
+
+       // Close blog modal
+       function closeBlogModal() {
+           document.getElementById('blogModal').style.display = 'none';
+           document.body.style.overflow = 'auto'; // Restore scrolling
+       }
+
+       // Format date for display
+       function formatDate(dateString) {
+           const date = new Date(dateString);
+           return date.toLocaleDateString('en-US', {
+               year: 'numeric',
+               month: 'long',
+               day: 'numeric'
+           });
+       }
+
+       // Close modal when clicking outside
+       window.onclick = function(event) {
+           const modal = document.getElementById('blogModal');
+           if (event.target === modal) {
+               closeBlogModal();
+           }
+       }
+
+       // Close modal with Escape key
+       document.addEventListener('keydown', function(event) {
+           if (event.key === 'Escape') {
+               closeBlogModal();
+           }
+       });
+
+       // Initialize blogs on page load
+       document.addEventListener('DOMContentLoaded', loadAllBlogs);
+   </script>
 </body>
 </html>

@@ -7,7 +7,494 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vaishnav Calendar - ISKCON</title>
     <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+    <style>
+/* ISKCON Spiritual Website - Krishna Conscious Design */
+:root {
+  --saffron: #FF9933;
+  --saffron-light: #FFB366;
+  --saffron-dark: #E67E00;
+  --white: #FFFFFF;
+  --soft-blue: #E6F3FF;
+  --divine-blue: #4A90E2;
+  --gold: #FFD700;
+  --earth-brown: #8B4513;
+  --lotus-pink: #FFC0CB;
+  --peace-green: #90EE90;
+  --text-dark: #2C3E50;
+  --text-light: #7F8C8D;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --shadow-hover: rgba(0, 0, 0, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Hind', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: linear-gradient(135deg, var(--soft-blue) 0%, var(--white) 100%);
+  min-height: 100vh;
+}
+
+/* Simple Navigation Bar */
+.nav-bar {
+  background: var(--saffron);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px var(--shadow);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo h1 {
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: var(--white);
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+#nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+#nav-menu li a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+#nav-menu li a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.donate-link {
+  background: var(--gold) !important;
+  color: var(--text-dark) !important;
+  font-weight: 700;
+}
+
+/* Calendar Page Specific Styles */
+.calendar-details {
+  padding: 3rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.calendar-details h2 {
+  font-size: 32px;
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.calendar-details p {
+  font-size: 18px;
+  color: var(--text-light);
+  text-align: center;
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.calendar-details ul {
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px var(--shadow);
+  border-left: 5px solid var(--saffron);
+}
+
+.calendar-details li {
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border-bottom: 1px solid rgba(255, 153, 51, 0.2);
+  font-size: 16px;
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.calendar-details li:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.calendar-details li strong {
+  color: var(--divine-blue);
+  font-weight: 700;
+}
+
+/* Enhanced Calendar Styling */
+.calendar-month {
+  margin-bottom: 2rem;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 3px 10px var(--shadow);
+  border-left: 4px solid var(--saffron);
+}
+
+.month-title {
+  color: var(--saffron);
+  font-size: 20px;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.month-events {
+  list-style: none;
+  padding: 0;
+}
+
+.event-item {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(255, 153, 51, 0.1);
+  border-left: 3px solid var(--divine-blue);
+  transition: all 0.3s ease;
+}
+
+.event-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--shadow-hover);
+  border-left-color: var(--saffron);
+}
+
+.event-date {
+  color: var(--saffron);
+  font-weight: 700;
+  font-size: 16px;
+  display: inline-block;
+  margin-right: 0.5rem;
+  min-width: 60px;
+}
+
+.event-name {
+  color: var(--divine-blue);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.event-significance {
+  color: var(--text-light);
+  font-size: 14px;
+  margin-top: 0.5rem;
+  margin-left: 0;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.special-note {
+  background: linear-gradient(135deg, var(--soft-blue) 0%, var(--lotus-pink) 100%);
+  padding: 2rem;
+  border-radius: 15px;
+  margin-top: 2rem;
+  border: 2px solid var(--saffron);
+  box-shadow: 0 5px 15px var(--shadow);
+}
+
+.special-note h3 {
+  color: var(--divine-blue);
+  margin-bottom: 1rem;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.special-note p {
+  color: var(--text-dark);
+  margin-bottom: 0.8rem;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(135deg, var(--earth-brown) 0%, var(--text-dark) 100%);
+  color: var(--white);
+  padding: 3rem 2rem 1rem;
+  margin-top: 3rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+  color: var(--gold);
+  margin-bottom: 1rem;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.footer-section p {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.footer-section a {
+  color: var(--soft-blue);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.social-links a {
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.2);
+  color: var(--saffron) !important;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-bottom p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  #nav-menu {
+    position: fixed;
+    left: -100%;
+    top: 70px;
+    flex-direction: column;
+    background-color: var(--saffron);
+    width: 100%;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 10px 27px var(--shadow);
+    padding: 2rem 0;
+    gap: 1rem;
+  }
+
+  #nav-menu.active {
+    left: 0;
+  }
+
+  .nav-bar {
+    padding: 1rem;
+  }
+
+  .logo h1 {
+    font-size: 20px;
+  }
+
+  .calendar-details {
+    padding: 2rem 1rem;
+  }
+
+  .calendar-details h2 {
+    font-size: 24px;
+  }
+
+  .calendar-details ul {
+    padding: 1.5rem;
+  }
+
+  .calendar-month {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .month-title {
+    font-size: 18px;
+  }
+
+  .event-item {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .event-date {
+    font-size: 14px;
+    min-width: 50px;
+  }
+
+  .event-name {
+    font-size: 14px;
+  }
+
+  .event-significance {
+    font-size: 13px;
+  }
+
+  .special-note {
+    padding: 1.5rem;
+  }
+
+  .special-note h3 {
+    font-size: 16px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-bar {
+    padding: 0.8rem;
+  }
+
+  .logo h1 {
+    font-size: 18px;
+  }
+
+  .calendar-details {
+    padding: 1.5rem 0.8rem;
+  }
+
+  .calendar-details h2 {
+    font-size: 20px;
+  }
+
+  .calendar-details ul {
+    padding: 1rem;
+  }
+
+  .calendar-month {
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .month-title {
+    font-size: 16px;
+  }
+
+  .event-item {
+    padding: 0.6rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .event-date {
+    font-size: 13px;
+    min-width: 45px;
+  }
+
+  .event-name {
+    font-size: 13px;
+  }
+
+  .event-significance {
+    font-size: 12px;
+    margin-left: 0;
+  }
+
+  .special-note {
+    padding: 1rem;
+  }
+
+  .special-note h3 {
+    font-size: 14px;
+  }
+
+  .special-note p {
+    font-size: 12px;
+  }
+
+  .footer {
+    padding: 2rem 1rem 1rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+a:focus, button:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-hover: rgba(0, 0, 0, 0.5);
+  }
+}
+    </style>
 </head>
 <body>
     <!-- Navigation Bar Section -->
@@ -33,15 +520,326 @@
 
     <!-- Main Content Section -->
     <section class="calendar-details">
-        <h2>Vaishnav Calendar</h2>
-        <p>Important dates and their spiritual significance.</p>
-        <ul>
-            <li><strong>Jan 1:</strong> New Year celebrations.</li>
-            <li><strong>Feb 1:</strong> Festival of Colors.</li>
-            <li><strong>Mar 1:</strong> Spring festival.</li>
-            <li><strong>Aug 15:</strong> Krishna Janmashtami - Birth of Lord Krishna.</li>
-            <li><strong>Oct 31:</strong> Halloween (not spiritual, but example).</li>
-        </ul>
+        <h2>🕉️ Vaishnav Calendar 2025</h2>
+        <p>Sacred dates from the Vaishnav tradition with their spiritual significance for devotional practice.</p>
+
+        <!-- January Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 January 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Jan 2:</strong> <span class="event-name">Srila Bhaktisiddhanta Sarasvati Thakura Disappearance</span>
+                    <p class="event-significance">Disappearance day of Srila Prabhupada's spiritual master who revived Gaudiya Vaishnavism.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Jan 13:</strong> <span class="event-name">Saphala Ekadashi</span>
+                    <p class="event-significance">Fast for spiritual success and fulfillment of desires through devotion to Lord Vishnu.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Jan 26:</strong> <span class="event-name">Republic Day (India)</span>
+                    <p class="event-significance">Commemoration of India's Constitution - day of national pride and unity.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Jan 28:</strong> <span class="event-name">Putrada Ekadashi</span>
+                    <p class="event-significance">Observed for blessings of progeny and family prosperity.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- February Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 February 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Feb 15:</strong> <span class="event-name">Srila Bhaktisiddhanta Sarasvati Thakura Appearance</span>
+                    <p class="event-significance">Appearance day of Srila Prabhupada's spiritual master who spread Krishna consciousness.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Feb 12:</strong> <span class="event-name">Shattila Ekadashi</span>
+                    <p class="event-significance">Fast observed for relief from sins and spiritual purification.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Feb 26:</strong> <span class="event-name">Jaya Ekadashi</span>
+                    <p class="event-significance">Brings victory over obstacles and success in all endeavors.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Feb 27:</strong> <span class="event-name">Maha Shivaratri</span>
+                    <p class="event-significance">Night vigil dedicated to Lord Shiva, auspicious for spiritual progress.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- March Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 March 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Mar 13:</strong> <span class="event-name">Holika Dahan</span>
+                    <p class="event-significance">Burning of Holika - victory of good over evil, prelude to Holi.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Mar 14:</strong> <span class="event-name">Holi Festival</span>
+                    <p class="event-significance">Festival of colors celebrating divine love of Radha and Krishna.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Mar 25:</strong> <span class="event-name">Chaitra Navratri Begins</span>
+                    <p class="event-significance">Nine-day festival celebrating Divine Mother Shakti.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Mar 28:</strong> <span class="event-name">Papamochani Ekadashi</span>
+                    <p class="event-significance">Fast for liberation from sins and spiritual cleansing.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- April Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 April 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Apr 12:</strong> <span class="event-name">Kamada Ekadashi</span>
+                    <p class="event-significance">Fast for fulfillment of desires and material prosperity.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Apr 17:</strong> <span class="event-name">Rama Navami</span>
+                    <p class="event-significance">Appearance day of Lord Rama - incarnation of Lord Vishnu for establishing righteousness.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Apr 26:</strong> <span class="event-name">Varuthini Ekadashi</span>
+                    <p class="event-significance">Observed for protection from enemies and negative influences.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- May Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 May 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">May 11:</strong> <span class="event-name">Mohini Ekadashi</span>
+                    <p class="event-significance">Fast for spiritual enlightenment and liberation from illusion.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">May 25:</strong> <span class="event-name">Apara Ekadashi</span>
+                    <p class="event-significance">Brings unlimited merit and spiritual advancement.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- June Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 June 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Jun 9:</strong> <span class="event-name">Nirjala Ekadashi</span>
+                    <p class="event-significance">Most important Ekadashi - strict fast brings immense spiritual merit.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Jun 24:</strong> <span class="event-name">Yogini Ekadashi</span>
+                    <p class="event-significance">Fast for good health, longevity, and spiritual progress.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- July Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 July 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Jul 9:</strong> <span class="event-name">Devshayani Ekadashi</span>
+                    <p class="event-significance">Beginning of Chaturmas - Lord Vishnu rests, special austerity period.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Jul 23:</strong> <span class="event-name">Kamika Ekadashi</span>
+                    <p class="event-significance">Fast for fulfillment of material and spiritual desires.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- August Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 August 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Aug 7:</strong> <span class="event-name">Shravana Putrada Ekadashi</span>
+                    <p class="event-significance">Special Ekadashi for blessings of children and family happiness.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Aug 15:</strong> <span class="event-name">Krishna Janmashtami</span>
+                    <p class="event-significance">Most sacred day - appearance of Lord Krishna, midnight celebration.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Aug 16:</strong> <span class="event-name">Nandotsav</span>
+                    <p class="event-significance">Celebration of Krishna's arrival at Nanda Maharaja's home.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Aug 22:</strong> <span class="event-name">Aja Ekadashi</span>
+                    <p class="event-significance">Fast for relief from diseases and good health.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Aug 26:</strong> <span class="event-name">Radhashtami</span>
+                    <p class="event-significance">Appearance day of Srimati Radharani, Lord's eternal consort.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- September Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 September 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Sep 5:</strong> <span class="event-name">Srila Prabhupada's Appearance Day</span>
+                    <p class="event-significance">Birth anniversary of ISKCON's Founder-Acharya.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Sep 6:</strong> <span class="event-name">Parsva Ekadashi</span>
+                    <p class="event-significance">Fast for spiritual strength and protection from evil influences.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Sep 20:</strong> <span class="event-name">Indira Ekadashi</span>
+                    <p class="event-significance">Brings wealth, prosperity, and fulfillment of desires.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- October Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 October 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Oct 2:</strong> <span class="event-name">Gandhi Jayanti</span>
+                    <p class="event-significance">Birth anniversary of Mahatma Gandhi - day of peace and non-violence.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Oct 5:</strong> <span class="event-name">Srila Prabhupada's Disappearance Day</span>
+                    <p class="event-significance">Sacred day commemorating the departure of ISKCON's Founder-Acharya from this world.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Oct 7:</strong> <span class="event-name">Papankusha Ekadashi</span>
+                    <p class="event-significance">Fast for destruction of sins and spiritual purification.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Oct 12:</strong> <span class="event-name">Dussehra (Vijaya Dashami)</span>
+                    <p class="event-significance">Victory of good over evil - Lord Rama's victory over Ravana, burning of effigies.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Oct 21:</strong> <span class="event-name">Rama Ekadashi</span>
+                    <p class="event-significance">Dedicated to Lord Rama - brings happiness and prosperity.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Oct 31:</strong> <span class="event-name">Diwali (Deepavali)</span>
+                    <p class="event-significance">Festival of lights - Lord Rama's return from exile, worship of Goddess Lakshmi.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Nov 1:</strong> <span class="event-name">Govardhan Puja & Annakuta Festival</span>
+                    <p class="event-significance">Lord Krishna lifted Govardhan Hill to protect villagers - offering of vegetarian prasadam.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Nov 2:</strong> <span class="event-name">Bhai Dooj & Yama Dwitiya</span>
+                    <p class="event-significance">Sacred bond between brothers and sisters, celebration of family love and protection.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Nov 3:</strong> <span class="event-name">ISKCON Founding Day</span>
+                    <p class="event-significance">Anniversary of ISKCON's establishment by Srila Prabhupada in 1966.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- November Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 November 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Nov 4:</strong> <span class="event-name">Devutthana Ekadashi</span>
+                    <p class="event-significance">End of Chaturmas - Lord Vishnu awakens, most auspicious Ekadashi.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Nov 18:</strong> <span class="event-name">Utpanna Ekadashi</span>
+                    <p class="event-significance">Fast for spiritual growth and devotion to Lord Vishnu.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- December Ekadashi and Festivals -->
+        <div class="calendar-month">
+            <h3 class="month-title">📅 December 2025</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Dec 4:</strong> <span class="event-name">Mokshada Ekadashi</span>
+                    <p class="event-significance">Fast for liberation and spiritual emancipation.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Dec 18:</strong> <span class="event-name">Saphala Ekadashi</span>
+                    <p class="event-significance">Brings success in all endeavors and spiritual fulfillment.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Dec 25:</strong> <span class="event-name">Christmas</span>
+                    <p class="event-significance">Birth of Lord Jesus Christ - message of love and compassion.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- ISKCON Acharyas Section -->
+        <div class="calendar-month">
+            <h3 class="month-title">🕉️ ISKCON Acharyas' Sacred Days</h3>
+            <ul class="month-events">
+                <li class="event-item">
+                    <strong class="event-date">Jan 6:</strong> <span class="event-name">Srila Gopala Bhatta Goswami Disappearance</span>
+                    <p class="event-significance">One of the Six Goswamis of Vrindavan, intimate associate of Lord Chaitanya.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Feb 26:</strong> <span class="event-name">Srila Bhaktisiddhanta Sarasvati Thakura Appearance</span>
+                    <p class="event-significance">Spiritual master of Srila Prabhupada, revived Gaudiya Vaishnavism in modern times.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Mar 2:</strong> <span class="event-name">Srila Jagannatha Dasa Babaji Disappearance</span>
+                    <p class="event-significance">Great Vaishnava acharya who guided Srila Bhaktisiddhanta Sarasvati.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Aug 30:</strong> <span class="event-name">Srila Rupa Goswami Disappearance</span>
+                    <p class="event-significance">Rasacharya, wrote Bhakti-rasamrita-sindhu, established Gaudiya Vaishnava literature.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Oct 23:</strong> <span class="event-name">Srila Sanatana Goswami Disappearance</span>
+                    <p class="event-significance">Elder brother of Rupa Goswami, wrote Brhad-Bhagavatamrita and Hari-bhakti-vilasa.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Dec 5:</strong> <span class="event-name">Srila Jiva Goswami Appearance</span>
+                    <p class="event-significance">Nephew of Rupa and Sanatana, greatest philosopher of Gaudiya Vaishnavism.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Sep 1:</strong> <span class="event-name">Srila Prabhupada's Appearance Day</span>
+                    <p class="event-significance">Birth anniversary of ISKCON's Founder-Acharya, spread Krishna consciousness worldwide.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Jun 15:</strong> <span class="event-name">Srila Bhaktivinoda Thakura Disappearance</span>
+                    <p class="event-significance">Father of Srila Bhaktisiddhanta, pioneer of modern Gaudiya Vaishnavism.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Nov 14:</strong> <span class="event-name">Srila Prabhupada's Disappearance Day</span>
+                    <p class="event-significance">Sacred day commemorating the departure of ISKCON's Founder-Acharya from this world.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Nov 17:</strong> <span class="event-name">Srila Gaura Kishora Dasa Babaji Disappearance</span>
+                    <p class="event-significance">Spiritual master of Srila Bhaktisiddhanta Sarasvati, perfect example of renunciation.</p>
+                </li>
+                <li class="event-item">
+                    <strong class="event-date">Jan 4:</strong> <span class="event-name">Srila Jiva Goswami Disappearance</span>
+                    <p class="event-significance">Greatest philosopher who systematized Gaudiya Vaishnava theology.</p>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Special Note -->
+        <div class="special-note">
+            <h3>📝 Important Notes:</h3>
+            <p>• <strong>Ekadashi Fasting:</strong> Begins from sunrise of Ekadashi to sunrise of next day (Dwadasi)</p>
+            <p>• <strong>Acharyas' Days:</strong> Special commemoration days for ISKCON spiritual masters</p>
+            <p>• <strong>Significance:</strong> Each sacred day has specific benefits for spiritual progress</p>
+            <p>• <strong>Practice:</strong> Chant Hare Krishna mantra, read scriptures, offer prasadam</p>
+            <p>• <strong>Dates may vary:</strong> Please check with local ISKCON center for exact timing</p>
+            <p>• <strong>Fasting Guidelines:</strong> Consult with experienced devotees for proper observance</p>
+        </div>
     </section>
 
     <!-- Footer Section -->

@@ -97,7 +97,11 @@ function loadBlogs() {
 // Toggle the mobile navigation menu visibility
 function toggleMenu() {
     const menu = document.getElementById('nav-menu');
-    menu.classList.toggle('show');
+    const hamburger = document.querySelector('.hamburger');
+    menu.classList.toggle('active');
+    if (hamburger) {
+        hamburger.classList.toggle('active');
+    }
 }
 
 // Initialize page functionality when DOM is fully loaded
